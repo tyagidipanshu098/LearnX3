@@ -1,0 +1,161 @@
+﻿@model LearnX.Models.Course
+
+@{
+    ViewData["Title"] = "Edit Course";
+}
+
+<div class="container py-3">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+
+            <form id="EditCourseFormFinal" asp-action="EditCourseForm" asp-controller="Home" method="post" class="needs-validation mb-5" novalidate>
+                <!-- Main Form Container with 2026 Liquid Mesh Effect -->
+                <div class="card border-0 rounded-5 shadow-lg overflow-hidden interactive-card" style="background: var(--card-inner); color: var(--text-main);">
+                    <div class="cursor-glow"></div>
+
+                    <div class="card-body p-4 p-md-5 position-relative z-1">
+
+                        <div class="d-flex align-items-center p-4 rounded-4 mb-4" style="color: var(--text-main);">
+                            <!-- Icon Container with soft glow -->
+                            <div class="flex-shrink-0 bg-danger-subtle text-danger rounded-circle d-flex align-items-center justify-content-center shadow-sm"
+                                 style="width: 80px; height: 80px; background: linear-gradient(135deg, #fff5f5 0%, #ffe3e3 100%);">
+                                <i class="bi bi-patch-plus-fill display-5"></i>
+                            </div>
+
+                            <!-- Text Content -->
+                            <div class="ms-4">
+                                <h3 class="fw-bold mb-1" style="color: var(--text-main);">Edit Course</h3>
+                                <p class="text-muted mb-0 fs-6">Edit the details below to Update the course.</p>
+                            </div>
+                        </div>
+
+
+                        <div class="mb-5">
+                            <h6 class="fw-black text-uppercase ls-2 mb-4 d-flex align-items-center" style="color: var(--accent);">
+                                <i class="bi bi-fingerprint me-2 fs-5"></i> 01. Identity & Visuals
+                            </h6>
+
+                            <div class="row g-4">
+                                <div class="col-md-7">
+                                    <label asp-for="CourseName" class="form-label small fw-bold text-uppercase opacity-75">Course Title</label>
+                                    <div class="input-group input-group-lg">
+                                        <span class="input-group-text border-0 rounded-start-pill ps-4" style="background: rgba(var(--text-main-rgb), 0.05); color: var(--accent);"><i class="bi bi-pencil-square"></i></span>
+                                        <input type="hidden" asp-for="CourseId" value="@Model.CourseId" />
+                                        <input asp-for="CourseName" value="@Model.CourseName" class="form-control border-0 rounded-end-pill py-3" style="background: rgba(var(--text-main-rgb), 0.05); color: var(--text-main);" placeholder="e.g. Fullstack .NET Mastery" required />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-5">
+                                    <label asp-for="CourseImageURL" class="form-label small fw-bold text-uppercase opacity-75">Asset Selection</label>
+                                    <div class="position-relative">
+                                        <select asp-for="CourseImageURL" class="form-select form-select-lg border-0 rounded-pill ps-4"
+                                                style="background: rgba(var(--text-main-rgb), 0.05); color: gray; appearance: none; cursor: pointer; padding-right: 3rem !important;"
+                                                asp-items="ViewBag.ImageList2">
+                                            <option style="background-color: #121212; color: #ffffff;" value="">Select Thumbnail</option>
+                                        </select>
+                                        <div class="position-absolute top-50 end-0 translate-middle-y pe-3 pointer-events-none">
+                                            <i class="bi bi-chevron-expand" style="color: var(--accent);"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-12">
+                                    <label asp-for="CourseDescription" class="form-label small fw-bold text-uppercase opacity-75">Short Pitch</label>
+                                    <textarea asp-for="CourseDescription" value="@Model.CourseDescription" class="form-control border-0 rounded-4 p-4 shadow-sm" rows="2"
+                                              style="background: rgba(var(--text-main-rgb), 0.05); color: var(--text-main);" placeholder="A captivating summary..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 2: Technical Metrics -->
+                        <div class="mb-5">
+                            <h6 class="fw-black text-uppercase ls-2 mb-4 d-flex align-items-center" style="color: var(--accent);">
+                                <i class="bi bi-activity me-2 fs-5"></i> 02. Technical Metrics
+                            </h6>
+
+                            <div class="row g-4">
+                                <div class="col-md-4">
+                                    <div class="p-3 rounded-4 border text-center" style="background: rgba(var(--text-main-rgb), 0.02); border-color: rgba(var(--text-main-rgb), 0.08) !important;">
+                                        <label asp-for="CourseRating" class="form-label small fw-bold text-uppercase opacity-50">Global Rating</label>
+                                        <input asp-for="CourseRating" type="number" value="@Model.CourseRating" step="0.1" max="5" class="form-control border-0 bg-transparent text-center fw-black fs-4 p-0 shadow-none" style="color: var(--text-main);" placeholder="4.5" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="p-3 rounded-4 border text-center" style="background: rgba(var(--text-main-rgb), 0.02); border-color: rgba(var(--text-main-rgb), 0.08) !important;">
+                                        <label asp-for="CourseDuration" class="form-label small fw-bold text-uppercase opacity-50">Runtime</label>
+                                        <input asp-for="CourseDuration" value="@Model.CourseDuration" class="form-control border-0 bg-transparent text-center fw-black fs-4 p-0 shadow-none" style="color: var(--text-main);" placeholder="12 Hours" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <!-- Main Container Box -->
+                                    <div class="p-3 rounded-4 border text-center transition-all"
+                                         style="background: rgba(var(--text-main-rgb), 0.02); border-color: rgba(var(--text-main-rgb), 0.08) !important;"
+                                         onfocusin="this.style.borderColor='var(--accent)';"
+                                         onfocusout="this.style.borderColor='rgba(var(--text-main-rgb), 0.08)';">
+                                        <label asp-for="CourseDifficulty" class="form-label small fw-bold text-uppercase opacity-50" style="font-size: 0.65rem;">Tier</label>
+
+                                        <select asp-for="CourseDifficulty"
+                                                class="form-select border-0 bg-transparent text-center fw-black fs-4 p-0 shadow-none"
+                                                style="color: gray; cursor: pointer; text-align-last:center; appearance: none; -webkit-appearance: none;">
+
+                                            <option value="Beginner" style="color: gray;">Beginner</option>
+                                            <option value="Intermediate" style="color: gray;">Intermediate</option>
+                                            <option value="Advanced" style="color: gray;">Advanced</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <div class="input-group rounded-pill overflow-hidden border" style="border-color: rgba(var(--text-main-rgb), 0.1) !important;">
+                                        <span class="input-group-text border-0 ps-4" style="background: rgba(var(--text-main-rgb), 0.03); color: var(--card-outer);"><i class="bi bi-people-fill"></i></span>
+                                        <input asp-for="EnrolledStudentsCount" type="number" value="@Model.EnrolledStudentsCount" class="form-control border-0 py-3" style="background: rgba(var(--text-main-rgb), 0.03); color: var(--text-main);" placeholder="Number of Students enrolled already..." />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 3: Knowledge Base -->
+                        <div>
+                            <h6 class="fw-black text-uppercase ls-2 mb-4 d-flex align-items-center" style="color: var(--accent);">
+                                <i class="bi bi-database-gear me-2 fs-5"></i> 03. Knowledge Base
+                            </h6>
+
+                            <div class="row g-4">
+                                <div class="col-12">
+                                    <label asp-for="CourseOverview" class="form-label small fw-bold text-uppercase opacity-75">Curriculum Blueprint</label>
+                                    <textarea asp-for="CourseOverview" value="@Model.CourseOverview" class="form-control border-0 rounded-4 p-4 shadow-sm" style="background: rgba(var(--text-main-rgb), 0.05); color: var(--text-main);" rows="4" placeholder="Detailed learning outcomes..."></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="input-group">
+                                        <span class="input-group-text border-0 ps-4" style="background: rgba(var(--text-main-rgb), 0.05); color: #ff0000;"><i class="bi bi-youtube"></i></span>
+                                        <input asp-for="YoutubeLink" value="@Model.YoutubeLink" class="form-control border-0 py-3" style="background: rgba(var(--text-main-rgb), 0.05); color: var(--text-main);" placeholder="Video ID or Link" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="input-group">
+                                        <span class="input-group-text border-0 rounded-start-pill ps-4" style="background: rgba(var(--text-main-rgb), 0.05); color: #0d6efd;"><i class="bi bi-cloud-arrow-down-fill"></i></span>
+                                        <input asp-for="NotesLink" value="@Model.NotesLink" class="form-control border-0 rounded-end-pill py-3" style="background: rgba(var(--text-main-rgb), 0.05); color: var(--text-main);" placeholder="Resource URL (PDF/Drive)" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Professional Footer Actions -->
+                    <div class="card-footer p-4 border-0 d-flex justify-content-center gap-3 mb-3" style="background: transparent;">
+                        <a href="@Url.Action("Index")" class="btn btn-outline-secondary rounded-pill px-5 py-2 fw-bold text-uppercase border-2" style="font-size: 0.7rem;">Home</a>
+                        <button type="submit" class="btn btn-dark rounded-pill px-5 py-2 shadow-lg fw-black text-uppercase ls-2 hover-lift border-0"
+                                style="background: var(--accent); color: white; font-size: 0.7rem;">
+                            Push Course <i class="bi bi-chevron-right ms-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+

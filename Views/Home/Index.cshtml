@@ -1,0 +1,329 @@
+﻿@using Microsoft.AspNetCore.Http
+@using System.Text.Json
+@model IEnumerable<LearnX.Models.Course>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+
+<!-- Header Section: Minimal & centered with balanced letter spacing -->
+<div class="text-center mb-5 position-relative pt-5">
+    <h2 class="fw-black display-5 mb-2" style="letter-spacing: -1.5px; line-height: 1.1;">
+        <span style="color: var(--card-outer-inv); opacity: 0.9;">Explore Our</span>
+        <span class="text-gradient d-block d-md-inline">Premium Courses</span>
+    </h2>
+    <!-- Minimal Accent Line -->
+    <div class="mx-auto mb-1" style="width: 40px; height: 4px; background: var(--text-link); border-radius: 10px; opacity: 0.6;"></div>
+
+    <p class="text-muted small text-uppercase fw-bold" style="letter-spacing: 4px; font-size: 0.75rem;">
+        Elevate your skills with industry experts
+    </p>
+</div>
+
+<!-- Control Bar: Seamless Floating Pill -->
+<!-- Control Bar: Centered and Responsive -->
+<div class="d-flex align-items-center justify-content-center gap-3 p-2 rounded-pill shadow-sm mb-3 mx-auto"
+     style="
+        background: var(--card-inner);
+        width: 100%;
+        max-width: 800px;
+     ">
+
+    <!-- Integrated Search Bar -->
+    <div class="d-flex align-items-center flex-grow-1 ps-3">
+        <i class="bi bi-search opacity-50" style="color: var(--text-main); font-size: 0.9rem;"></i>
+        <input id="courseSearchInput"
+               type="text"
+               class="form-control border-0 bg-transparent shadow-none"
+               placeholder="Search courses..."
+               style="font-size: 0.85rem; color: var(--text-main); letter-spacing: 0.3px;">
+    </div>
+
+    <!-- Minimal Vertical Divider -->
+    <div class="vr opacity-10 align-self-center" style="height: 25px; min-height: 25px;"></div>
+
+    <!-- "Add Course" Button: Modern Soft-Shadow Style -->
+    <a asp-controller="Home" asp-action="Manage"
+       class="text-decoration-none d-flex align-items-center gap-2 px-3 py-2 rounded-pill transition-all"
+       style="
+          background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+          flex-shrink: 0;">
+        <span class="text-white fw-bold text-uppercase d-none d-md-block"
+              style="font-size: 0.65rem; letter-spacing: 1px;">Manage</span>
+    </a>
+</div>
+
+
+
+
+
+<!-- The row wrapper stays in the main Index page -->
+<div id="courseGridContainer" class="theme row">
+    <partial name="_CoursesPartial" model="Model" />
+</div>
+
+
+
+
+
+
+
+<section class="d-flex align-items-center py-5" style="min-height: 100vh;">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-4">
+                <span class="badge rounded-pill bg-primary-subtle shadow-sm text-primary px-3 py-2 mb-3">Roadmap 2026</span>
+                <h2 class="fw-black display-3 mb-4" style="color: var(--text-main); letter-spacing: -2px;">How we craft <br><span class="text-gradient">Your Future</span></h2>
+                <p class="lead text-muted mb-5">A seamless 3-step journey from curious beginner to industry professional.</p>
+                <div class="heading-line"></div>
+            </div>
+            <div class="col-lg-8">
+                <div class="row g-4">
+                    <!-- Step 1 (Tall Card) -->
+                    <div class="col-md-6">
+                        <!-- Added position-relative and overflow-hidden here -->
+                        <div class="card-inner-box p-5 rounded-5 shadow-sm border-0 h-100 hover-lift d-flex flex-column justify-content-center position-relative overflow-hidden"
+                             style="background: linear-gradient(180deg, var(--card-inner), #fdfbfd);">
+
+                            <!-- The Number: anchored to THIS card now -->
+                            <span class="display-1 fw-black opacity-10 position-absolute"
+                                  style="top: 30px; right: 40px; pointer-events: none; z-index: 0;">
+                                01
+                            </span>
+
+                            <!-- Content: Ensure it stays above the number -->
+                            <div class="position-relative" style="z-index: 1;">
+                                <div class="bg-primary text-white rounded-4 shadow-lg d-flex align-items-center justify-content-center mb-4" style="width: 70px; height: 70px;">
+                                    <i class="bi bi-search fs-2"></i>
+                                </div>
+                                <h4 class="fw-bold" style="color: var(--text-main);">Find Your Fit</h4>
+                                <p class="text-muted mb-0">Smart filtering to match courses with your career goals and current skill level.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 & 3 (Stacked) -->
+                    <div class="col-md-6 d-flex flex-column gap-4">
+                        <div class="card-inner-box p-4 rounded-5 shadow-sm border-0 hover-lift" style="background: var(--card-inner);">
+                            <span class="h1 fw-black opacity-10 float-end">02</span>
+                            <i class="bi bi-lightning-charge-fill text-success fs-1 mb-3 d-block"></i>
+                            <h5 class="fw-bold">Learn at Speed</h5>
+                            <p class="small text-muted mb-0">Optimized 4K streaming and downloadable notes for offline mastery.</p>
+                        </div>
+                        <div class="card-inner-box p-4 rounded-5 shadow-sm border-0 hover-lift" style="background: var(--card-inner);">
+                            <span class="h1 fw-black opacity-10 float-end">03</span>
+                            <i class="bi bi-patch-check-fill text-warning fs-1 mb-3 d-block"></i>
+                            <h5 class="fw-bold">Global Certificate</h5>
+                            <p class="small text-muted mb-0">Blockchain-verified credentials to prove your skills anywhere in the world.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="d-flex align-items-center py-5" position: relative;">
+
+    <!-- 2026 Decorative Element: Subtle Mesh Gradient Glow -->
+    <div class="position-absolute top-50 start-100 translate-middle rounded-circle"
+         style="width: 600px; height: 600px; background: radial-gradient(circle, var(--accent) 0%, transparent 70%); opacity: 0.15; filter: blur(80px); z-index: 0;"></div>
+
+    <div class="container position-relative" style="z-index: 1;">
+        <div class="row align-items-center g-5">
+
+            <!-- Left Content: Focused Typography -->
+            <div class="col-lg-5">
+                <div class="mb-4">
+                    <span class="badge rounded-pill px-3 py-2 mb-3 shadow-sm" style="background: var(--card-inner); color: var(--accent); border: 1px solid rgba(0,0,0,0.05);">
+                        <i class="bi bi-star-fill me-1"></i> Trust Score 4.9/5
+                    </span>
+                    <h3 class="fw-black display-3 mb-4" style="color: var(--card-outer-inv); line-height: 0.9; letter-spacing: -2px;">
+                        Trusted by <br><span class="text-gradient">Modern Learners</span>
+                    </h3>
+                    <p class="fs-5 opacity-75 mb-5 pe-lg-5" style="color: var(--card-outer-inv);">
+                        Join a global community of 50,000+ graduates thriving at companies like Apple, Stripe, and Google.
+                    </p>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-dark rounded-pill px-5 py-3 fw-bold shadow-lg hover-lift">
+                        Read Stories
+                    </button>
+                    <div class="vr opacity-10 align-self-center" style="height: 40px; min-height: 25px;"></div>
+                    <div class="d-flex -space-x-3">
+                        <!-- Tiny avatars representing 'community' -->
+                        <div class="rounded-circle border border-2 border-white bg-secondary" style="width: 40px; height: 40px; margin-left: -12px;"></div>
+                        <div class="rounded-circle border border-2 border-white bg-primary" style="width: 40px; height: 40px; margin-left: -12px;"></div>
+                        <div class="rounded-circle border border-2 border-white bg-info" style="width: 40px; height: 40px; margin-left: -12px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Content: The Staggered Card Stack -->
+            <div class="col-lg-7">
+                <div class="position-relative py-5">
+
+                    <!-- Decorative Soft Ring -->
+                    <div class="position-absolute top-50 start-50 translate-middle rounded-circle border border-2 border-dark opacity-5 d-none d-md-block"
+                         style="width: 110%; padding-bottom: 110%; z-index: 0;"></div>
+
+                    <div class="d-flex flex-column gap-5 position-relative" style="z-index: 1;">
+
+                        <!-- Card 1: Staggered Right -->
+                        <div class="glass-card p-4 p-md-5 rounded-5 shadow-2xl border-0 ms-auto hover-lift w-100 w-md-90"
+                             style="background: var(--card-inner); max-width: 580px;">
+                            <div class="d-flex align-items-center gap-4 mb-4">
+                                <div class="flex-shrink-0">
+                                    <div class="rounded-circle shadow-sm" style="width:64px; height:64px; background: url('https://i.pravatar.cc') center/cover;"></div>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h5 class="fw-black mb-0" style="color: var(--text-main);">Sarah Jenkins</h5>
+                                    <span class="small text-primary fw-extrabold text-uppercase ls-2">Senior Product Designer</span>
+                                </div>
+                                <i class="bi bi-quote display-4 opacity-10 ms-auto"></i>
+                            </div>
+                            <p class="fs-5 lh-base mb-0" style="color: var(--text-main); opacity: 0.9;">
+                                "The UI/UX course was a complete game changer. The dark mode designs and 2026 standards are exactly what recruiters are hunting for right now."
+                            </p>
+                        </div>
+
+                        <!-- Card 2: Staggered Left -->
+                        <div class="glass-card p-4 p-md-5 rounded-5 shadow-2xl border-0 me-auto hover-lift w-100 w-md-90"
+                             style="background: var(--card-inner); max-width: 580px;">
+                            <div class="d-flex align-items-center gap-4 mb-4">
+                                <div class="flex-shrink-0">
+                                    <div class="rounded-circle shadow-sm" style="width:64px; height:64px; background: url('https://i.pravatar.cc') center/cover;"></div>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h5 class="fw-black mb-0" style="color: var(--text-main);">David Chen</h5>
+                                    <span class="small text-primary fw-extrabold text-uppercase ls-2">Full-Stack Engineer</span>
+                                </div>
+                                <i class="bi bi-quote display-4 opacity-10 ms-auto"></i>
+                            </div>
+                            <p class="fs-5 lh-base mb-0" style="color: var(--text-main); opacity: 0.9;">
+                                "Practical, fast-paced, and incredibly modern. This was easily the best investment I’ve made in my technical education this decade."
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+<section id="newsletter-section" class="d-flex align-items-center py-5" style="min-height: 100vh;">
+    <div class="container">
+        <!--
+           interactive-card: Handles the Mouse Events
+           glass-card: Handles the Frost Look
+        -->
+        <div class="p-5 rounded-5 text-center interactive-card glass-card">
+
+            <!-- Layer 0: The Multi-Color Liquid Glow -->
+            <div class="cursor-glow"></div>
+
+            <!-- Layer 1: The Content (Z-index ensures it sits above the liquid light) -->
+            <div class="position-relative" style="z-index: 2;">
+                <div class="mb-4">
+                    <i class="bi bi-stars text-gradient display-1"></i>
+                </div>
+
+                <h2 class="fw-black display-3 mb-3" style="color: var(--text-main); letter-spacing: -3px;">
+                    Experience <span class="text-primary">Intelligence</span>
+                </h2>
+
+                <p class="fs-5 mx-auto mb-5 opacity-75" style="color: var(--text-main); max-width: 550px;">
+                    Get weekly 2026 tech insights and exclusive early access to our next-generation course releases.
+                </p>
+
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <form class="p-2 rounded-pill d-flex gap-2 border border-white border-opacity-25"
+                              style="background: rgba(255,255,255,0.1); backdrop-filter: blur(15px);">
+                            <input type="email" class="form-control border-0 rounded-pill px-4 py-3"
+                                   placeholder="Your best email..."
+                                   style="background: transparent; color: var(--text-main); font-weight: 500;">
+                            <button class="btn btn-primary rounded-pill px-5 fw-bold" type="submit">
+                                Join
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+@section scripts {
+    
+    <script>
+                function toggleCart(courseId, actionType) {
+            const container = $('#cart-btn-container-' + courseId);
+
+            $.ajax({
+                url: '@Url.Action("ToggleCart", "Home")',
+                type: 'POST',
+                data: { id: courseId, actionType: actionType },
+                success: function (result) {
+                    container.html(result); // Update the Add/Remove button
+
+                    // NEW: Update the Global Cart Badge
+                    updateGlobalCartCount();
+                }
+            });
+        }
+
+        function updateGlobalCartCount() {
+            $.get('@Url.Action("GetCartCount", "Home")', function (data) {
+                const badgeContainer = $('#cart-badge-container');
+
+                if (data.count > 0) {
+                    badgeContainer.html(`
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-light">
+                            ${data.count}
+                        </span>
+                    `);
+                } else {
+                    badgeContainer.empty(); // Hide badge if 0
+                }
+            });
+        }
+
+    </script>
+
+    <script>
+                document.getElementById('courseSearchInput').addEventListener('keyup', function () {
+            const searchTerm = this.value;
+
+            // AJAX call to the FilterCourses action
+            fetch(`/Home/FilterCourses?searchTerm=${encodeURIComponent(searchTerm)}`)
+                .then(response => {
+                    if (!response.ok) throw new Error('Network response was not ok');
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('courseGridContainer').innerHTML = html;
+                })
+                .catch(error => console.error('Error filtering courses:', error));
+        });
+
+    </script>
+
+}
+

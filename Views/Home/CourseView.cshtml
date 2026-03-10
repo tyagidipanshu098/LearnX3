@@ -1,0 +1,204 @@
+﻿@model LearnX.Models.CourseFeedbackViewModel
+@using Microsoft.AspNetCore.Http
+
+@{
+    ViewData["Title"] = Model.CourseData.CourseName;
+    
+}
+
+<!-- Hero Header Section: Adaptive Theme Gradient -->
+<div class="container-fluid py-5 mb-5 rounded-4 shadow-sm border interactive-card"
+     style="background: var(--card-outer); border-color: rgba(var(--text-main-rgb), 0.05) !important;">
+    <div class="cursor-glow"></div> <!-- 2026 Glow Effect -->
+    <div class="container position-relative z-1">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-2">
+                        <li class="breadcrumb-item"><a asp-action="Index" class="text-decoration-none fw-bold" style="color: var(--accent);">Courses</a></li>
+                        <li class="breadcrumb-item active opacity-75" aria-current="page" style="color: var(--text-main);">@Model.CourseData.CourseName</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 fw-black text-uppercase tracking-tight" style="color: var(--text-main);">@Model.CourseData.CourseName</h1>
+                <p class="lead opacity-75" style="color: var(--text-main);">Master the essentials of @Model.CourseData.CourseName with our comprehensive guide.</p>
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <span class="badge rounded-pill px-3 py-2 border" style="background: rgba(var(--text-main-rgb), 0.05); color: var(--text-main);">
+                        <i class="bi bi-bar-chart-steps me-1 text-primary"></i> @Model.CourseData.CourseDifficulty
+                    </span>
+                    <span class="badge rounded-pill px-3 py-2 border" style="background: rgba(var(--text-main-rgb), 0.05); color: var(--text-main);">
+                        <i class="bi bi-clock me-1 text-warning"></i> @Model.CourseData.CourseDuration Hours
+                    </span>
+                    <span class="badge rounded-pill px-3 py-2 border" style="background: rgba(var(--text-main-rgb), 0.05); color: var(--text-main);">
+                        <i class="bi bi-star-fill me-1 text-info"></i> @Model.CourseData.CourseRating Rating
+                    </span>
+                </div>
+            </div>
+            <div class="col-lg-4 d-none d-lg-flex align-items-center justify-content-center">
+                <div class="p-3 rounded-4 glass-card shadow-sm" style="width: 160px; height: 160px;">
+                    <img src="@Model.CourseData.CourseImageURL"
+                         class="img-fluid w-100 h-100"
+                         style="object-fit: contain;"
+                         alt="@Model.CourseData.CourseName">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div class="row g-5">
+        <!-- Main Content -->
+        <div class="col-lg-8">
+            <section class="mb-5">
+                <h3 style="color: var(--text-main)" class="fw-black text-uppercase ls-2 mb-3">Course Overview</h3>
+                <div class="heading-line mb-3"></div>
+                <p style="color: var(--text-main)" class="opacity-75 fs-6 lh-lg">@Model.CourseData.CourseOverview</p>
+            </section>
+
+            <section class="mb-5">
+                <h3 class="fw-black text-uppercase ls-2 mb-4 d-flex align-items-center" style="color: var(--text-main);">
+                    <i class="bi bi-journal-bookmark-fill me-2 text-primary"></i> Curriculum
+                </h3>
+
+                <div class="accordion shadow-sm border-0 rounded-4 overflow-hidden" id="courseSyllabus">
+                    <div class="accordion-item border-0" style="background: var(--card-inner);">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button fw-bold py-4 px-4" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#topic1"
+                                    style="color: var(--text-main); background: var(--card-inner); box-shadow: none;">
+                                Module 1: @Model.CourseData.CourseName
+                            </button>
+                        </h2>
+
+                        <div id="topic1" class="accordion-collapse collapse show" data-bs-parent="#courseSyllabus">
+                            <div class="accordion-body px-4 pb-4">
+                                <!-- Notes Section -->
+                                <div class="p-3 rounded-4 mb-4 border d-flex align-items-center justify-content-between"
+                                     style="background: rgba(var(--accent-rgb), 0.03); border-color: rgba(var(--accent-rgb), 0.1) !important;">
+                                    <div class="d-flex align-items-center">
+                                        <div class="rounded-circle bg-white shadow-sm p-2 me-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                            <i class="bi bi-file-earmark-pdf text-danger fs-5"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0 fw-bold" style="color: var(--text-main);">Study Material</h6>
+                                            <small class="text-muted">High-quality PDF notes</small>
+                                        </div>
+                                    </div>
+                                    <a href="@Model.CourseData.NotesLink" class="btn btn-warning rounded-pill px-4 btn-sm fw-bold text-uppercase tracking-widest" style="border: none; font-size: 0.65rem;">
+                                        Download
+                                    </a>
+                                </div>
+
+                                <!-- Video Section -->
+                                <div class="mt-2">
+                                    <label class="fw-bold mb-3 d-flex align-items-center" style="color: var(--accent);">
+                                        <i class="bi bi-play-circle-fill me-2"></i> MASTERCLASS PLAYLIST
+                                    </label>
+
+                                    <div class="ratio ratio-16x9 rounded-4 overflow-hidden" style="border-color: rgba(var(--text-main-rgb), 0.1) !important;">
+                                        <iframe src="@Model.CourseData.YoutubeLink"
+                                                title="YouTube video player"
+                                                frameborder="0"
+                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                allowfullscreen>
+                                        </iframe>
+                                    </div>
+
+                                    <div class="d-flex align-items-center mt-3 p-2 rounded-3 bg-light-subtle opacity-75">
+                                        <i class="bi bi-info-circle-fill text-info me-2"></i>
+                                        <p class="small mb-0" style="color: var(--text-main);">
+                                            Use the playlist menu (top-right of video) to navigate chapters.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <partial name="_feedback" />
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <div class="sticky-top" style="top: 100px; z-index: 10;">
+                <!-- Main CTA Card -->
+                <div class="card border-0 shadow-sm p-2 mb-4 rounded-4 overflow-hidden" style="background: var(--card-inner);">
+                    <div class="card-body p-4 text-center">
+                        <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; background: rgba(var(--accent-rgb), 0.1);">
+                            <i class="bi bi-people-fill fs-3" style="color: var(--accent);"></i>
+                        </div>
+                        <h5 class="fw-black text-uppercase ls-2" style="color: var(--text-main);">Join Course</h5>
+                        <p class="small text-muted mb-4">Join over @Model.CourseData.EnrolledStudentsCount students mastering this skill.</p>
+
+                        <a asp-action="Index" class="btn btn-outline-secondary w-100 rounded-pill fw-bold text-uppercase py-2" style="font-size: 0.75rem;">
+                            <i class="bi bi-arrow-left me-2"></i> Back to Gallery
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Features Card: Fixed Khaki Issue -->
+                <div class="p-4 border shadow-sm rounded-4"
+                     style="background: var(--card-inner); border-color: rgba(var(--text-main-rgb), 0.05) !important;">
+                    <h6 class="fw-black text-uppercase ls-2 mb-3" style="color: var(--text-main);">Course Benefits</h6>
+                    <ul class="list-unstyled text-start small mt-3 mb-0">
+                        <li class="mb-2 d-flex align-items-center" style="color: var(--text-main);">
+                            <i class="bi bi-shield-check text-success me-3 fs-5"></i> Lifetime Access
+                        </li>
+                        <li class="mb-2 d-flex align-items-center" style="color: var(--text-main);">
+                            <i class="bi bi-patch-check text-success me-3 fs-5"></i> Verified Certificate
+                        </li>
+                        <li class="d-flex align-items-center" style="color: var(--text-main);">
+                            <i class="bi bi-headset text-success me-3 fs-5"></i> 24/7 Mentor Support
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+                $(document).on("click", "#sendFeedback", function (e) {
+            e.preventDefault();
+
+            // Hide previous messages
+            $("#error-message, #success-message").hide();
+
+            var feedback = $('#feedbackTextArea').val();
+
+            if (!feedback || feedback.trim() === "") {
+                $("#error-message").show().find(".message-content").text("Please enter your feedback.");
+                return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("Feedback", "Home")',
+                type: 'POST',
+                data: {
+                    courseId: @Model.CourseData.CourseId,
+                    courseName: "@Model.CourseData.CourseName",
+                    userFeedback: feedback
+                },
+                success: function (response) {
+                    if (response.success) {
+                        $("#success-message").fadeIn().find(".message-content").text(response.message);
+                        $('#feedbackTextArea').val("");
+                        setTimeout(function() { $("#success-message").fadeOut(); }, 5000);
+                    } else {
+                        $("#error-message").fadeIn().find(".message-content").text(response.message);
+                    }
+                },
+                error: function () {
+                    $("#error-message").fadeIn().find(".message-content").text("Server error. Please try again.");
+                }
+            });
+        });
+
+    </script>
+}
+

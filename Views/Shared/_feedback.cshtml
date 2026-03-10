@@ -1,0 +1,32 @@
+﻿@model LearnX.Models.CourseFeedbackViewModel
+
+
+
+<section class="p-4 rounded-5 shadow-sm" style="background: var(--card-inner);">
+    <h4 class="fw-bold mb-3">Leave a Review</h4>
+        <input type="hidden" asp-for="CourseData.CourseId" />
+        <input type="hidden" asp-for="CourseData.CourseName" />
+        <div class="mb-3">
+        <textarea style="background-color: var(--card-inner); color: var(--text-main); box-shadow: none !important; outline: none !important;" id="feedbackTextArea" class="form-control rounded-3" asp-for="FeedbackData.UserFeedback" rows="3"
+                      placeholder="What did you think of the course content?"></textarea>
+            <span asp-validation-for="FeedbackData.UserFeedback" class="text-danger small"></span>
+        </div>
+        <button type="submit"
+                id="sendFeedback"
+                class="btn btn-primary w-100 rounded-pill py-2">Submit Feedback</button>
+</section>
+<div class="mt-3">
+    <!-- Error Alert -->
+    <div id="error-message" class="alert alert-danger alert-dismissible fade show shadow-sm border-0 rounded-3" role="alert" style="display:none;">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        <span class="message-content"></span>
+        <button type="button" class="btn-close" onclick="$(this).parent().hide()"></button>
+    </div>
+
+    <!-- Success Alert -->
+    <div id="success-message" class="alert alert-success alert-dismissible fade show shadow-sm border-0 rounded-3" role="alert" style="display:none;">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        <span class="message-content"></span>
+        <button type="button" class="btn-close" onclick="$(this).parent().hide()"></button>
+    </div>
+</div>

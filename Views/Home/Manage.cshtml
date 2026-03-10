@@ -1,0 +1,46 @@
+﻿<div class="manage-hub-wrapper d-flex flex-column gap-4 mt-4 mb-5 rounded-5 align-items-center justify-content-center" style="min-height: 65vh;">
+
+    <div class="control-panel glass-morphism p-5 text-center shadow-lg" style="background: var(--card-inner);">
+        <div class="mb-5">
+            <h1 class="fw-black text-uppercase ls-5 mb-2">Course Ops</h1>
+            <div class="status-pill mx-auto">
+                <span class="pulse-dot"></span> System Online • 2026 Repository
+            </div>
+        </div>
+
+
+        <div class="d-flex flex-column flex-md-row gap-4 rounded-5 justify-content-center align-items-center">
+
+            <button class="action-card btn-add shadow-lg" id="AddCourse">
+                <div class="icon-box"><i class="bi bi-plus-square-dotted"></i></div>
+                <span class="action-label" style="color: var(--text-main)">Add</span>
+                <span class="action-desc">Add New Course</span>
+            </button>
+
+            <button class="action-card btn-edit shadow-lg" id="EditCourse">
+                <div class="icon-box"><i class="bi bi-sliders2-vertical"></i></div>
+                <span class="action-label" style="color: var(--text-main)">Edit</span>
+                <span class="action-desc">Modify a course</span>
+            </button>
+
+
+            <button class="action-card btn-delete shadow-lg" id="DeleteCourse">
+                <div class="icon-box"><i class="bi bi-shield-slash"></i></div>
+                <span class="action-label" style="color: var(--text-main)">Delete</span>
+                <span class="action-desc">Remove Course</span>
+            </button>
+
+        </div>
+
+    </div>
+    <a class="btn btn-primary rounded-pill" style="min-width: 150px" asp-action="Index" asp-controller="Home">Home</a>
+</div>
+
+
+<div id="AddCourseContainer">
+
+</div>
+
+
+<div id="AddCourseContainer2">
+</div>

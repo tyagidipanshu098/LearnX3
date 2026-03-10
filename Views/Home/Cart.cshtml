@@ -1,0 +1,204 @@
+﻿@model List<LearnX.Models.CartItem>
+
+<div class="container py-5 mb-5" style="background-color: transparent; color: var(--text-main)">
+
+    @if (Model == null || !Model.Any())
+    {
+        <!-- Header for Empty Cart -->
+        <div class="container mb-5">
+            <div class="text-center">
+                <h2 class="fw-black text-uppercase ls-2 mb-2">Your Cart</h2>
+                <div class="heading-line mx-auto"></div>
+            </div>
+        </div>
+
+        <!-- Empty State with 2026 Liquid Mesh -->
+        <div class="text-center py-5 rounded-5 border-0 shadow-lg interactive-card mx-auto" style="background: var(--card-inner); max-width: 700px;">
+            <div class="cursor-glow"></div>
+            <div class="position-relative z-1 py-4">
+                <div class="display-1 text-gradient opacity-75 mb-4">
+                    <i class="bi bi-bag-x"></i>
+                </div>
+                <h3 class="fw-black text-uppercase ls-2">Knowledge box is empty</h3>
+                <p class="text-muted mb-5 mx-auto" style="max-width: 400px;">Your learning journey is waiting. Add premium courses to your cart and unlock your potential today.</p>
+                <a asp-action="Index" class="btn btn-dark rounded-pill px-5 py-3 shadow-sm hover-lift text-uppercase fw-bold tracking-widest"
+                   style="color: var(--card-outer); border: none; font-size: 0.8rem;">
+                    Explore 2026 Gallery
+                </a>
+            </div>
+        </div>
+    }
+    else
+    {
+    <div class="container mb-5" style="color: var(--text-main)">
+    
+    <!-- Page Header -->
+    <div class="mb-5 px-3">
+        <h2 class="fw-black text-uppercase ls-2 mb-1">Checkout</h2>
+        <p class="fw-bold text-muted tracking-widest text-uppercase" style="font-size: 0.65rem;">Course Enrollment Portal • Session 2026</p>
+        <div class="heading-line"></div>
+    </div>
+
+    <div class="row g-4">
+        <!-- LEFT COLUMN (8 Cols) -->
+        <div class="col-lg-8">
+            
+            <!-- Card 1: Course Items List -->
+            <div class="rounded-4 shadow-sm mb-4 border-0" style="background: var(--card-inner);">
+                <div class="p-4 border-bottom" style="border-color: rgba(var(--text-main-rgb), 0.05) !important;">
+                    <h6 class="fw-black text-uppercase ls-2 mb-0" style="font-size: 0.8rem;">Review Selected Courses (@Model.Count)</h6>
+                </div>
+                <div class="p-4">
+                    @foreach (var item in Model)
+                    {
+                        <div class="d-flex align-items-center mb-4 last-child-mb-0" id="cart-row-@item.Course.CourseId">
+                            <div class="flex-shrink-0">
+                                <div class="glass-card p-2 rounded-4" style="width: 70px; height: 70px;">
+                                    <img src="@item.Course.CourseImageURL" class="w-100 h-100" style="object-fit: contain;" alt="Course">
+                                </div>
+                            </div>
+                            <div class="flex-grow-1 ms-4">
+                                <h6 class="fw-bold mb-1">@item.Course.CourseName</h6>
+                                <div class="d-flex gap-3 opacity-50">
+                                    <span class="small fw-bold text-uppercase" style="font-size: 0.6rem;"><i class="bi bi-bar-chart me-1"></i> @item.Course.CourseDifficulty</span>
+                                    <span class="small fw-bold text-uppercase" style="font-size: 0.6rem;"><i class="bi bi-clock me-1"></i> @item.Course.CourseDuration hrs</span>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <span class="fw-black text-gradient d-block mb-1" style="font-size: 0.9rem;">$0.00</span>
+                                <button onclick="removeItem(@item.Course.CourseId)" class="btn btn-link text-danger p-0 text-decoration-none small fw-bold text-uppercase" style="font-size: 0.6rem; letter-spacing: 1px;">Remove</button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Card 2: Promo & Scholarship (Grid within Grid) -->
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="rounded-4 p-4 shadow-sm h-100 border-0" style="background: var(--card-inner);">
+                        <h6 class="fw-black text-uppercase ls-5 mb-3" style="font-size: 0.75rem;">Promo Code</h6>
+                        <div class="input-group">
+                                    <input type="text" class="form-control shadow-sm px-3" placeholder="Enter code" style="background: var(--card-outer); color: var(--text-main); font-size: 0.8rem; border: none;">
+                            <button class="btn btn-warning px-4 fw-bold text-uppercase" style="font-size: 0.65rem; border: none;">Apply</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="rounded-4 p-4 shadow-sm h-100 border-0 d-flex align-items-center justify-content-between" style="background: var(--card-inner);">
+                        <div>
+                            <h6 class="fw-black text-uppercase ls-2 mb-1" style="font-size: 0.75rem;">Scholarship Status</h6>
+                            <p class="small text-success fw-bold mb-0">Automatic 100% Grant Applied</p>
+                        </div>
+                        <i class="bi bi-patch-check-fill text-success fs-2"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Learning Milestone Preview -->
+            <div class="rounded-4 p-4 mt-4 shadow-sm border-0 d-none d-md-block" style="background: var(--card-inner);">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background: rgba(var(--accent-rgb), 0.1);">
+                        <i class="bi bi-trophy text-primary"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-0" style="font-size: 0.85rem;">Enrolling now unlocks the "Early Adopter 2026" Badge</h6>
+                        <p class="small text-muted mb-0">Complete your first lesson to showcase this on your public profile.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN (4 Cols) -->
+        <div class="col-lg-4">
+            <div class="sticky-top" style="top: 100px;">
+                <div class="card rounded-5 shadow-lg border-0 overflow-hidden" style="background: var(--card-inner);">
+                    <!-- Header with accent color -->
+                    <div class="p-4 text-center" style="background: var(--accent); color: white;">
+                        <h6 class="fw-black text-uppercase ls-2 mb-0" style="font-size: 0.8rem;">Summary</h6>
+                    </div>
+                    
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="small fw-bold text-uppercase opacity-50">Base Price</span>
+                            <span class="fw-bold text-decoration-line-through text-muted">99.00</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="small fw-bold text-uppercase text-success">LearnX Grant</span>
+                            <span class="text-success fw-bold">-100%</span>
+                        </div>
+                        
+                        <hr class="my-2 opacity-10">
+                        
+                        <div class="text-center py-3 mb-2 rounded-4" style="background: rgba(var(--accent-rgb), 0.05);">
+                            <span class="small fw-bold text-uppercase ls-2 d-block mb-1 opacity-50">Total Payable</span>
+                            <h2 class="fw-black mb-0 text-gradient">$0.00</h2>
+                        </div>
+
+                        <button class="btn btn-warning w-100 rounded-pill py-3 fw-black text-uppercase tracking-widest shadow-sm border-0 mb-3" 
+                                style="font-size: 0.8rem;">
+                            Continue buying <i class="bi bi-arrow-right ms-2"></i>
+                        </button>
+
+                        <a asp-action="Index" class="btn btn-outline-secondary w-100 rounded-pill py-2 fw-bold text-uppercase border-2" style="font-size: 0.65rem;">
+                            Back to Gallery
+                        </a>
+
+                        <div class="mt-3 d-flex flex-column align-items-center gap-2 opacity-50">
+                            <div class="d-flex gap-3">
+                                <i class="bi bi-shield-lock-fill"></i>
+                                <i class="bi bi-patch-check-fill"></i>
+                                <i class="bi bi-cloud-check-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    }
+</div>
+
+
+
+
+@section scripts{
+    <script>
+                function removeItem(courseId) {
+            // 1. Find the element first to make sure it exists
+            const rowElement = $(`#cart-row-${courseId}`);
+
+            if (rowElement.length === 0) {
+                console.error("Could not find row with ID: #cart-row-" + courseId);
+                return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("AjaxRemove", "Home")',
+                type: 'POST',
+                data: { id: courseId },
+                success: function (response) {
+                    if (response.success) {
+
+                        rowElement.fadeOut(400, function() {
+                            $(this).remove();
+                            if (response.newCount === 0) {
+                                location.reload();
+                            }
+                        });
+                        updateGlobalCartCount();
+                    } else {
+                        alert(response.message);
+                    }
+                },
+                error: function () {
+                    alert("Error removing item. Please check if the AjaxRemove action exists.");
+                }
+            });
+        }
+
+
+    </script>
+}

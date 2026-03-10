@@ -1,0 +1,32 @@
+﻿@model LearnX.Models.Course
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    var cartJson = HttpContextAccessor.HttpContext.Session.GetString("Cart");
+    bool isInCart = false;
+    if (!string.IsNullOrEmpty(cartJson))
+    {
+        var cart = System.Text.Json.JsonSerializer.Deserialize<List<CartItem>>(cartJson);
+        isInCart = cart.Any(x => x.Course.CourseId == Model.CourseId);
+    }
+}
+
+@if (isInCart)
+{
+    <button onclick="toggleCart(@Model.CourseId, 'remove')"
+            class="btn btn-danger btn-sm rounded-pill shadow-sm px-2 py-1"
+            style="width: fit-content;">
+        <i class="bi bi-cart-dash"></i>
+    </button>
+
+}
+else
+{
+    <button onclick="toggleCart(@Model.CourseId, 'add')"
+            class="btn btn-primary btn-sm rounded-pill shadow-sm px-2 py-1"
+            style="width: fit-content;">
+        <i class="bi bi-cart-plus"></i>
+    </button>
+
+}

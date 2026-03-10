@@ -1,0 +1,426 @@
+:root {
+    /* --- 2026 Surface Palette (Mint & Slate) --- */
+    --body-bg: linear-gradient(160deg, #fbfefd 0%, #edf4f1 40%, #e0e9e5 100%);
+    --card-outer: #d4e0db;
+    --card-inner: #f1f7f4;
+    --card-outer-inv: #0a0a0a;
+    --glass-bg: rgba(241, 247, 244, 0.5);
+    /* --- Typography & UI --- */
+    --text-main: #2d3748;
+    --text-muted: #718096;
+    --accent: #38a3a5;
+    --accent-glow: rgba(56, 163, 165, 0.3);
+    --toggle-bg: #e2e8f0;
+    --transition-std: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme='dark'] {
+    --body-bg: linear-gradient(135deg, #0f1115 0%, #000000 100%);
+    --card-outer: linear-gradient(145deg, #1e2024 0%, #0c0d0f 100%);
+    --card-inner: linear-gradient(145deg, #25282c 0%, #16181b 100%);
+    --card-outer-inv: #f4ecd8;
+    --text-main: #f1f3f5;
+    --accent: #00dfd8;
+    --accent-glow: rgba(0, 223, 216, 0.3);
+    --glass-bg: rgba(15, 17, 21, 0.8);
+    --toggle-bg: #2d3748;
+}
+
+/* --- Core Reset & Layout --- */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 14px;
+    scroll-behavior: smooth;
+    min-height: 100%;
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    background: var(--body-bg) fixed;
+    background-size: cover;
+    color: var(--text-main);
+    transition: background var(--transition-std);
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+/* --- Optimized Typography --- */
+.fw-black {
+    font-weight: 900;
+}
+
+.fw-extrabold {
+    font-weight: 800;
+}
+
+.text-gradient {
+    background: linear-gradient(90deg, var(--accent), #00dfd8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    transition: filter 0.3s ease;
+}
+
+.ls-2 {
+    letter-spacing: 2px !important;
+}
+
+.tracking-widest {
+    letter-spacing: 0.18em !important;
+}
+
+/* --- Navbar & Component Bases --- */
+.navnav, .card-inner-box {
+    background: var(--card-inner) !important;
+    backdrop-filter: blur(15px) saturate(160%);
+    border: 1px solid rgba(var(--text-main), 0.05);
+}
+
+.card-outer-container {
+    background: var(--card-outer) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* --- Modern Interactive Cards (Liquid Mesh) --- */
+.interactive-card {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    transition: transform 0.6s cubic-bezier(0.2, 1, 0.2, 1);
+    will-change: transform;
+}
+
+.cursor-glow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(79, 70, 229, 0.3) 0%, rgba(255, 65, 108, 0.1) 30%, transparent 100%);
+}
+
+.interactive-card:hover .cursor-glow {
+    opacity: 1;
+}
+
+[data-theme='dark'] .cursor-glow {
+    background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(99, 102, 241, 0.2) 0%, rgba(244, 63, 94, 0.1) 40%, transparent 100%);
+}
+
+.glass-card {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(30px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* --- Interactive States --- */
+.hover-lift {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+    .hover-lift:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 1rem 3rem rgba(0,0,0,0.15) !important;
+    }
+
+        .hover-lift:hover .text-gradient {
+            filter: drop-shadow(0 0 8px var(--accent-glow));
+        }
+
+/* --- 2026 Refined Theme Switch --- */
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 24px;
+}
+
+    .theme-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: var(--toggle-bg);
+    transition: var(--transition-std);
+    border-radius: 34px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.circle {
+    position: absolute;
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 2px;
+    background-color: #fff;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+input:checked + .slider {
+    background-color: #6366f1;
+}
+
+    input:checked + .slider .circle {
+        transform: translateX(23px);
+    }
+
+/* --- Global Cleanup & Transitions --- */
+.no-transition, .no-transition * {
+    transition: none !important;
+}
+
+.cart-item-row:last-child {
+    border-bottom: none !important;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-nav .nav-link i {
+    font-size: 1.1rem;
+    transition: transform 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover i {
+    transform: scale(1.2);
+}
+
+@media (max-width: 991px) {
+    .navbar-nav {
+        padding: 2rem 0;
+        text-align: center;
+    }
+}
+
+
+
+
+/* 1. Global Reset Fix: Ensure utility classes (!important) are not ignored */
+.rounded-4 {
+    border-radius: 1.5rem !important;
+}
+
+.rounded-5 {
+    border-radius: 2rem !important;
+}
+
+
+.glass-card {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(30px) saturate(200%);
+    border-radius: 1.5rem; /* Matches rounded-4 style */
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    overflow: hidden; /* Prevents glow from squaring the corners */
+}
+
+.list-group-item.active {
+    background-color: #0d6efd !important;
+    border-color: #0d6efd !important;
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+    .list-group-item.active i {
+        color: #ffffff !important;
+    }
+
+/* 3. Subtle hover for non-active items (remains neutral) */
+.list-group-item:hover:not(.active) {
+    background-color: rgba(var(--text-main-rgb), 0.08) !important;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+/* 4. Smooth transition for all states */
+.list-group-item {
+    transition: all 0.25s ease-in-out !important;
+}
+
+/* 5. Ensure rounded-pill stays clean */
+.rounded-pill {
+    overflow: hidden;
+    border-radius: 50rem !important;
+}
+
+
+
+
+
+
+.last-child-mb-0:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* Ensure glass-card inside cart maintains theme styling */
+.glass-card {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(var(--text-main-rgb), 0.1) !important;
+}
+
+[data-theme='dark'] .glass-card {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 2026 Liquid Glass & Minimalist Core */
+.glass-morphism {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 40px;
+
+}
+
+
+.action-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 30px;
+    width: 180px;
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+    .action-card:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: #7000ff;
+        box-shadow: 0 20px 40px rgba(112, 0, 255, 0.2);
+    }
+
+.icon-box {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: #7000ff;
+    transition: transform 0.3s ease;
+}
+
+.action-card:hover .icon-box {
+    transform: scale(1.2) rotate(5deg);
+}
+
+.action-label {
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #fff;
+}
+
+.action-desc {
+    font-size: 0.7rem;
+    color: #888;
+    margin-top: 5px;
+}
+
+/* Specific Action Accents */
+.btn-delete:hover {
+    border-color: #ff0055;
+    box-shadow: 0 20px 40px rgba(255, 0, 85, 0.2);
+}
+
+    .btn-delete:hover .icon-box {
+        color: #ff0055;
+    }
+
+.btn-add:hover {
+    border-color: lawngreen;
+    box-shadow: 0 20px 40px rgba(124, 252, 0, 0.3);
+}
+
+    .btn-add:hover .icon-box {
+        color: lawngreen;
+    }
+
+/* Pulse Dot for status */
+.status-pill {
+    background: rgba(0, 255, 127, 0.1);
+    color: #00ff7f;
+    padding: 5px 15px;
+    border-radius: 20px;
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.pulse-dot {
+    height: 8px;
+    width: 8px;
+    background-color: #00ff7f;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+    box-shadow: 0 0 0 #00ff7f;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 255, 127, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(0, 255, 127, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 255, 127, 0);
+    }
+}
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,124 @@
+﻿<div class="container-fluid py-4 px-lg-5">
+    <!-- Header Section (Matching Dashboard Style) -->
+    <div class="d-md-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h1 class="fw-bold mb-1 text-white">Brain <span class="text-info">Arena</span></h1>
+            <p class="text-secondary">Gamified learning and cognitive challenges for <strong>@Model.StudentName</strong></p>
+        </div>
+        <div class="d-flex gap-2">
+            <span class="badge bg-warning text-dark d-flex align-items-center px-3 rounded-pill">
+                <i class="bi bi-lightning-fill me-1"></i> New Challenges Available
+            </span>
+        </div>
+    </div>
+
+    <!-- Brain Arena 2x2 Matrix Section -->
+    <div class="row g-4">
+        <!-- 1. Quizzes -->
+        <div class="col-xl-6 col-md-6">
+            <div class="glass-card p-4 h-100 d-flex align-items-center">
+                <div class="icon-square bg-primary-subtle text-primary me-4">
+                    <i class="bi bi-patch-question fs-2"></i>
+                </div>
+                <div class="flex-grow-1">
+                    <span class="text-secondary fw-semibold small text-uppercase">Trivia & Knowledge</span>
+                    <h4 class="fw-bold text-white mt-1">Daily Quizzes</h4>
+                    <p class="small text-muted mb-3">Speed-run through 100+ professional categories.</p>
+                    <a asp-action="QuizHome" class="btn btn-primary btn-sm rounded-pill px-4 shadow">Play Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Educational Games -->
+        <div class="col-xl-6 col-md-6">
+            <div class="glass-card p-4 h-100 d-flex align-items-center">
+                <div class="icon-square bg-danger-subtle text-danger me-4">
+                    <i class="bi bi-controller fs-2"></i>
+                </div>
+                <div class="flex-grow-1">
+                    <span class="text-secondary fw-semibold small text-uppercase">Logic & Arcade</span>
+                    <h4 class="fw-bold text-white mt-1">Edu-Games</h4>
+                    <p class="small text-muted mb-3">Master complex logic through interactive mechanics.</p>
+                    <a asp-action="GamesHome" class="btn btn-danger btn-sm rounded-pill px-4 shadow">Launch Game</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Math & Aptitude -->
+        <div class="col-xl-6 col-md-6">
+            <div class="glass-card p-4 h-100 d-flex align-items-center">
+                <div class="icon-square bg-warning-subtle text-warning me-4">
+                    <i class="bi bi-calculator fs-2"></i>
+                </div>
+                <div class="flex-grow-1">
+                    <span class="text-secondary fw-semibold small text-uppercase">Quantitative Lab</span>
+                    <h4 class="fw-bold text-white mt-1">Math Titan</h4>
+                    <p class="small text-muted mb-3">Challenging calculus, mental math, and data labs.</p>
+                    <a asp-action="MathHome" class="btn btn-warning text-dark btn-sm rounded-pill px-4 shadow">Start Solving</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Puzzles -->
+        <div class="col-xl-6 col-md-6">
+            <div class="glass-card p-4 h-100 d-flex align-items-center">
+                <div class="icon-square bg-success-subtle text-success me-4">
+                    <i class="bi bi-puzzle fs-2"></i>
+                </div>
+                <div class="flex-grow-1">
+                    <span class="text-secondary fw-semibold small text-uppercase">Cognitive Training</span>
+                    <h4 class="fw-bold text-white mt-1">Logic Puzzles</h4>
+                    <p class="small text-muted mb-3">Unravel crosswords, Sudoku, and lateral riddles.</p>
+                    <a asp-action="PuzzlesHome" class="btn btn-success btn-sm rounded-pill px-4 shadow">Unravel</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Styling to match your Dashboard exactly */
+    .glass-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 24px;
+        transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+    .icon-square {
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 20px;
+        flex-shrink: 0;
+    }
+
+    .bg-primary-subtle {
+        background-color: rgba(13, 110, 253, 0.15) !important;
+    }
+
+    .bg-danger-subtle {
+        background-color: rgba(220, 53, 69, 0.15) !important;
+    }
+
+    .bg-warning-subtle {
+        background-color: rgba(255, 193, 7, 0.15) !important;
+    }
+
+    .bg-success-subtle {
+        background-color: rgba(25, 135, 84, 0.15) !important;
+    }
+
+    .fw-bold {
+        font-weight: 700;
+    }
+</style>

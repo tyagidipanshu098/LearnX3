@@ -1,0 +1,62 @@
+﻿@model LearnX.Models.Student
+
+
+
+<section>
+    <div class="container-fluid h-custom py-4 mt-5" style=" background: var(--card-inner); color: var(--text-main)">
+        <div class="row d-flex justify-content-center align-items-center h-100">
+            <div class="col-md-9 col-lg-6 col-xl-5">
+                <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-login-form/draw2.webp"
+                     class="img-fluid" alt="Sample image">
+            </div>
+            <div class="col-md-8 col-lg-6 col-xl-4 offset-xl-1">
+                <div class="d-flex justify-content-center pt-lg-5">
+                    <h4>Reset password</h4>
+                </div>
+                <form asp-action="Forget" id="ForgetForm" method="post">
+                    <div class="form-outline mb-3">
+                        <label asp-for="StudentName" class="form-label">Name</label>
+                        <input asp-for="StudentName" type="text" class="form-control" placeholder="Enter Username" />
+                    </div>
+                    <div class="d-flex flex-column">
+                        <input type="submit" id="FindStudentButton" value="Find Student" class="btn btn-primary" />
+                        <a asp-action="Login">Back to login</a>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<div id="ResetPasswordSection" class="mt-4" style="display: none;">
+    <h4 style="color: var(--text-main)">Reset password</h4>
+    <form asp-action="ChangePassword" method="post" id="ChangePasswordForm">
+        <div class="form-outline mb-3" style="color: var(--text-main)">
+            <label class="form-label">Create a new password</label>
+            <input name="NewPassword" type="password" class="form-control" required />
+        </div>
+
+        <input type="hidden" name="studentName" id="HiddenStudentName" value="" />
+
+        <input type="submit" id="ChangePasswordButton" value="Update Password" class="btn btn-success" />
+    </form>
+</div>
+
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+
+
+
+
+
+
+

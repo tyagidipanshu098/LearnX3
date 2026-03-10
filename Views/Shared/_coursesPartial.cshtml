@@ -1,0 +1,49 @@
+﻿@using System.Text.Json
+@model IEnumerable<LearnX.Models.Course>
+
+<div class="theme row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 rounded-4 mb-5">
+    @foreach (var item in Model)
+    {
+        <div class="col">
+            <div class="card card-outer-container border-0 shadow-sm rounded-4 d-flex justify-content-center align-items-center"
+                 style="height: 260px">
+
+                <div class="card-inner-box w-75 text-center p-4 shadow-sm rounded-4"
+                     style="height: 220px">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-light rounded-circle mb-2 border"
+                         style="width: 80px; height: 80px;">
+                        <img src="@item.CourseImageURL" class="img-fluid" style="width: 40px; height: 40px; object-fit: contain;">
+                    </div>
+
+                    <h5 class="fw-bold mb-2">@item.CourseName</h5>
+                    <p class="small px-2 mb-2 text-truncate-2" style="color: var(--text-muted)">
+                        @item.CourseDescription
+                    </p>
+
+                    <div class="d-flex align-items-center gap-2 justify-content-center mt-1">
+                        <div class="d-flex align-items-center gap-2 justify-content-center">
+                            <a asp-action="CourseView" asp-route-id="@item.CourseId" class="btn btn-primary btn-sm rounded-pill px-4 shadow-sm fw-600">
+                                View Course
+                            </a>
+
+                            @{
+
+                                var cartJson = Context.Session.GetString("Cart");
+                                bool isInCart = false;
+                                if (!string.IsNullOrEmpty(cartJson))
+                                {
+                                    var items = JsonSerializer.Deserialize<List<LearnX.Models.CartItem>>(cartJson);
+                                    isInCart = items?.Any(c => c.Course.CourseId == item.CourseId) ?? false;
+                                }
+                            }
+
+                            <div id="cart-btn-container-@item.CourseId">
+                                <partial name="_CartButtonPartial" model="item" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

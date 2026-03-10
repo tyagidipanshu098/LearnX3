@@ -1,0 +1,294 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - LearnX</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/LearnX.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.css" />
+    @await RenderSectionAsync("Styles", required: false)
+    <!-- Inside <head> of _Layout.cshtml -->
+    <script>
+        (function () {
+            // 1. Get saved theme or default to light
+            const savedTheme = localStorage.getItem('theme') || 'light';
+
+            // 2. Apply theme to <html> immediately
+            document.documentElement.setAttribute('data-theme', savedTheme);
+
+            // 3. Add a temporary class to body to disable transitions during load
+            // This prevents the "sliding color" effect on page load
+            const css = document.createElement('style');
+            css.type = 'text/css';
+            css.appendChild(document.createTextNode(`* {
+                -webkit-transition: none !important;
+                -moz-transition: none !important;
+                -o-transition: none !important;
+                -ms-transition: none !important;
+                transition: none !important;
+            }`));
+            document.head.appendChild(css);
+
+            // 4. Remove the "no-transition" style after the page has loaded
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    css.remove();
+                }, 10);
+            });
+        })();
+    </script>
+    <script>
+                function updateGlobalCartCount() {
+            // Adding a cache-buster timestamp ensures you get the latest count from the server
+            $.get('/Home/GetCartCount?t=' + new Date().getTime(), function (data) {
+                const badgeContainer = $('#cart-badge-container');
+
+                if (data.count > 0) {
+                    // MATCH THIS EXACTLY TO YOUR RAZOR CODE
+                    badgeContainer.html(`
+                        <span class="position-absolute translate-middle badge rounded-pill bg-danger border border-2 border-white d-flex align-items-center justify-content-center shadow-sm"
+                              style="top: 10%; left: 85%; font-size: 0.65rem; font-weight: 800; padding: 2px 6px; min-width: 20px; height: 20px; background: linear-gradient(135deg, #ff4d4d, #dc3545); box-shadow: 0 0 10px rgba(220, 53, 69, 0.3); z-index: 10;">
+                            ${data.count}
+                        </span>
+                    `);
+                } else {
+                    badgeContainer.empty();
+                }
+            });
+        }
+
+    </script>
+
+
+
+</head>
+<body>
+    <header>
+        @using System.Text.Json
+        @inject IHttpContextAccessor HttpContextAccessor
+
+        <nav class="navbar navbar-expand-lg py-4 mb-4 sticky-top navnav shadow-sm">
+            <div class="container-fluid px-lg-5">
+                <a class="navbar-brand d-flex align-items-center me-5" asp-controller="Home" asp-action="Index">
+                    <div class="d-flex flex-column">
+                        <span class="text-gradient fw-black fs-4" style="letter-spacing: -1.5px; line-height: 1;">LEARNX</span>
+                    </div>
+                </a>
+
+                <!-- Collapsed navigation items now in the left section -->
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <!-- Zone 1: Main Nav Links (moved left) -->
+                    <ul class="navbar-nav me-auto gap-lg-4">
+                        <li class="nav-item">
+                            <!-- Minimal icon change -->
+                            <a class="nav-link fw-bold small text-uppercase tracking-widest d-flex align-items-center gap-2" style="color: var(--text-main);" asp-action="Index">
+                                <i class="bi bi-grid text-primary"></i> Home
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <!-- Minimal icon change -->
+                            <a class="nav-link fw-bold small text-uppercase tracking-widest d-flex align-items-center gap-2" style="color: var(--text-main);" asp-action="StudentAnalysis">
+                                <i class="bi bi-graph-up text-success"></i> Statistics
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <!-- Minimal icon change -->
+                            <a class="nav-link fw-bold small text-uppercase tracking-widest d-flex align-items-center gap-2" style="color: var(--text-main);" asp-action="ChallengingZone">
+                                <i class="bi bi-award text-warning"></i> Challenges
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- Zone 3: Utilities & Theme Toggle (moved right) -->
+                    <ul class="navbar-nav align-items-center gap-3">
+
+                        <!-- NEW: Integrated Theme Toggle -->
+                        <li class="nav-item me-2 d-flex align-items-center">
+                            <!-- Modern Minimal Theme Switch -->
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-sun-fill small text-warning opacity-75"></i>
+                                <label class="theme-switch">
+                                    <input type="checkbox" id="theme-toggle">
+                                    <div class="slider">
+                                        <div class="circle shadow-sm"></div>
+                                    </div>
+                                </label>
+                                <i class="bi bi-moon-stars-fill small text-primary opacity-75"></i>
+                            </div>
+                        </li>
+
+                        @if (Context.Session.GetString("UserSession") != null)
+                        {
+                            <div class="vr opacity-10 mx-2 align-self-center d-none d-lg-block" style="height: 25px;"></div>
+
+                            <!-- Cart Icon with Badge -->
+                            <li class="nav-item">
+                                <a asp-action="Cart" class="nav-link p-0 position-relative d-flex align-items-center" style="color: var(--text-main); transition: color 0.2s ease-in-out;" onmouseover="this.style.color = 'var(--primary-color)'" onmouseout="this.style.color = 'var(--text-main)'">
+                                        <i class="bi bi-bag fs-6"></i>
+                                    <div id="cart-badge-container">
+                                        @{
+                                            var cartJson = HttpContextAccessor.HttpContext.Session.GetString("Cart");
+                                            int cartCount = 0;
+                                            if (!string.IsNullOrEmpty(cartJson))
+                                            {
+                                                var items = JsonSerializer.Deserialize<List<LearnX.Models.CartItem>>(cartJson);
+                                                cartCount = items?.Count ?? 0;
+                                            }
+                                        }
+
+                                        @if (cartCount > 0)
+                                        {
+                                            <!-- Professional Modern Badge -->
+                                            <span class="position-absolute translate-middle badge rounded-pill bg-danger border border-2 border-white d-flex align-items-center justify-content-center shadow-sm"
+                                                  style="
+                                                    top: 10%;
+                                                    left: 85%;
+                                                    font-size: 0.65rem;
+                                                    font-weight: 800;
+                                                    padding: 2px 6px;
+                                                    min-width: 20px;
+                                                    height: 20px;
+                                                    background: linear-gradient(135deg, #ff4d4d, #dc3545); /* Gradient for depth */
+                                                    box-shadow: 0 0 10px rgba(220, 53, 69, 0.3); /* Subtle glow */
+                                                  ">
+                                                @cartCount
+                                            </span>
+                                        }
+
+                                    </div>
+                                </a>
+                            </li>
+
+                           <!-- User Profile Card: Minimalist Text Badge -->
+                            <li class="nav-item">
+                                <a asp-action="Profile" 
+                                   class="nav-link px-3 py-1 rounded-pill d-flex align-items-center transition-all"
+                                   style="
+                                      height: 36px; /* Ensures the badge is slim */
+                                      /* Subtle, adaptive background color */
+                                      background: rgba(var(--text-main-rgb), 0.05); 
+                                      border: 1px solid rgba(var(--text-main-rgb), 0.12);
+                                      color: var(--text-main);
+                                      transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+                                   "
+                                   onmouseover="this.style.backgroundColor = 'rgba(var(--text-main-rgb), 0.1)'; this.style.borderColor = 'rgba(var(--text-main-rgb), 0.2)'; "
+                                   onmouseout="this.style.backgroundColor = 'rgba(var(--text-main-rgb), 0.05)'; this.style.borderColor = 'rgba(var(--text-main-rgb), 0.12)'; "
+                                >
+                                    <!-- Name only: professional weight and tight tracking -->
+                                    <span class="fw-semibold text-uppercase" 
+                                          style="font-size: 0.65rem; letter-spacing: 0.8px; color: inherit; line-height: 1;">
+                                        @Context.Session.GetString("UserName")
+                                    </span>
+                                </a>
+                            </li>
+
+
+
+
+
+
+                            <!-- Logout Power Icon -->
+                            <li class="nav-item">
+                                <!-- Logout icon look with minimal color change on hover -->
+                                <a class="btn btn-outline-danger border-0 rounded-circle p-2 d-flex align-items-center justify-content-center"
+                                   id="LogoutButton" title="Logout" style="width: 40px; height: 40px; color: var(--danger-color); transition: color 0.2s ease-in-out;"
+                                   onmouseover="this.style.color = '#dc3545'" onmouseout="this.style.color = 'var(--danger-color)'">
+                                    <i class="bi bi-box-arrow-right fs-6"></i> <!-- Changed icon to bi-box-arrow-right -->
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+
+
+
+
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3 flex-grow-1">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- mt-auto pushes the footer to the end of the flex container -->
+    <footer class="mt-auto py-4">
+        <div class="container">
+            <p>&copy; 2026 LearnX</p>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Bottom of _Layout.cshtml or Index.cshtml -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggle = document.getElementById('theme-toggle');
+
+            // Only proceed if the toggle exists on the current page
+            if (toggle) {
+                // Sync toggle state with current attribute
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                toggle.checked = currentTheme === 'dark';
+
+                toggle.addEventListener('change', () => {
+                    const newTheme = toggle.checked ? 'dark' : 'light';
+
+                    // Update Attribute
+                    document.documentElement.setAttribute('data-theme', newTheme);
+
+                    // Persist to Local Storage
+                    localStorage.setItem('theme', newTheme);
+                });
+            }
+        });
+    </script>
+    <script>
+        // 1. Smooth Interpolation Logic
+        let curX = 0, curY = 0, tgX = 0, tgY = 0;
+        let activeCard = null;
+
+        // 2. Delegate mousemove to the document
+        document.addEventListener('mousemove', (e) => {
+            // Find if we are hovering over an interactive card
+            activeCard = e.target.closest('.interactive-card');
+
+            if (activeCard) {
+                const rect = activeCard.getBoundingClientRect();
+                tgX = e.clientX - rect.left;
+                tgY = e.clientY - rect.top;
+            }
+        });
+
+        // 3. Constant Animation Loop
+        function update() {
+            if (activeCard) {
+                curX += (tgX - curX) / 10;
+                curY += (tgY - curY) / 10;
+
+                activeCard.style.setProperty('--mouse-x', `${curX}px`);
+                activeCard.style.setProperty('--mouse-y', `${curY}px`);
+            }
+            requestAnimationFrame(update);
+        }
+
+        update();
+    </script>
+
+
+
+
+
+
+
+
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
